@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Formulario Reto3</title>
+    <link rel="stylesheet" href="diseño.css">
+</head>
+<body>
+    <div style="max-width: 500px; margin: 50px auto;">
+        <h1>Formulario de Registro</h1>
+        <form id="miFormulario" method="POST" action="http://localhost:3000/submit">
+        <label for="fname">Escriba su Nombre</label>
+  <input type="text" id="fname" name="firstname" 
+  placeholder="Tu nombre...">
+
+  <label for="ide">Identificacion</label>
+  <input type="text" id="ide" name="Identificacion" placeholder="Tu Identificacion....">
+
+  <label for="email">Correo</label>
+  <input type="email" id="email" name="email" 
+  placeholder="Tu Correo...">
+
+            <input type="submit" value="Enviar">
+        </form>
+        <div id="respuesta" style="margin-top: 20px;"></div>
+    </div>
+
+    <script>
+        document.getElementById('miFormulario').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const formData = {
+                nombre: document.getElementById('fname').value,
+                id: document.getElementById('ide').value,
+                email: document.getElementById('email').value
+            };
+            
+            fetch('http://localhost:3000/submit', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify(formData)
+            })
+            .then(response => response.json())
+            .then(data => {
+                document.getElementById('respuesta').innerHTML = '<p style="color: green;">' + data.mensaje + '</p>';
+                this.reset();
+            })
+            .catch(error => {
+                document.getElementById('respuesta').innerHTML = '<p style="color: red;">Error: ' + error.message + '</p>';
+            });
+        });
+    </script>
+</body>
+</html>
